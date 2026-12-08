@@ -1,0 +1,24 @@
+{
+  "model_name": "Qwen3-1.7B",
+  "base_model": "models/Qwen3-1.7B",
+  "upstream": "Qwen/Qwen3-1.7B",
+  "compared_to_8b": {
+    "per_device_train_batch_size": [
+      1,
+      2
+    ],
+    "single_gpu_gradient_accumulation": [
+      16,
+      8
+    ],
+    "effective_batch": [
+      16,
+      16
+    ],
+    "dpo_checkpoint_steps": [
+      null,
+      5
+    ],
+    "rationale": "Smaller model permits a larger microbatch; DPO retains one resumable checkpoint."
+  }
+}

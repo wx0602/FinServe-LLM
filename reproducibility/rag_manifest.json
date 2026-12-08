@@ -1,0 +1,7 @@
+{
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "cases": 113357,
+  "dimension": 512,
+  "source": "RoleCS training split ONLY",
+  "k": 3
+}

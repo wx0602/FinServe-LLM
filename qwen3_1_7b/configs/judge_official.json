@@ -1,0 +1,15 @@
+{
+  "base_url": "https://api.deepseek.com",
+  "requested_model": "deepseek-v4-pro",
+  "response_model": "deepseek-v4-pro",
+  "revision": "DeepSeek-V4-Pro-0813",
+  "revision_source_kind": "official_model_mapping",
+  "revision_evidence": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (2026-12-05)",
+  "tariff_evidence": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (2026-12-05)",
+  "prices_cny_per_million": {
+    "input_miss": 9,
+    "input_hit": 0.3,
+    "output": 27
+  },
+  "official_offpeak_multiplier": 0.5
+}

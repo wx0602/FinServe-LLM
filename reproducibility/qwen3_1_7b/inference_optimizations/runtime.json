@@ -1,0 +1,32 @@
+{
+  "base_model": "models/Qwen3-1.7B",
+  "precision": "bf16",
+  "max_final_tokens": 512,
+  "thinking_tokens": 320,
+  "thinking_sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "rag_top_k_candidates": [
+    5
+  ],
+  "rag_context_tokens": 1536,
+  "reflection_max_tokens": 384,
+  "seed": 42,
+  "pilot_per_topic": 5,
+  "confirm_per_topic": 3,
+  "selection_min_improvement": 0.02,
+  "selection_correctness_tolerance": 0.02,
+  "bootstrap_draws": 5000,
+  "batch_size": 1,
+  "concurrency": 1,
+  "gpu_uuid": "<local-gpu-uuid>",
+  "soft_temp_c": 68,
+  "stop_temp_c": 78,
+  "min_sample_cooldown_s": 1.0,
+  "token_pace_s": 0.055,
+  "sample_cooldown_generation_fraction": 0.25,
+  "total_budget_cny": 25.0,
+  "stop_budget_cny": 23.5
+}

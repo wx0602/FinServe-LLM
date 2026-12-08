@@ -1,0 +1,14 @@
+{
+  "training": {
+    "sft": {
+      "steps": 2,
+      "peak_allocated_gib": 19.020738124847412
+    },
+    "dpo": {
+      "steps": 2,
+      "peak_allocated_gib": 18.279593467712402
+    }
+  },
+  "inference_groups": 7,
+  "judge": "deferred"
+}

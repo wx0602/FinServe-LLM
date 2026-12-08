@@ -1,0 +1,10 @@
+group,method,status
+baseline,Raw,Completed
+exp1,SFT,Completed
+exp2,SFT+DPO,Completed
+exp3,SFT+DPO+RAG,Completed
+exp4,Thinking,N/A
+exp5,Prompt,Completed
+exp6,RAG,Completed
+exp7,Reflection,Completed
+exp8,Validation-selected,Completed

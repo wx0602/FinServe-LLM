@@ -1,0 +1,110 @@
+{
+  "selected_rag_k": 5,
+  "eligible": [],
+  "best_single": "base",
+  "best_single_spec": {
+    "prompt": false,
+    "rag_k": 0,
+    "thinking": false,
+    "reflect": false,
+    "legacy_rag": false
+  },
+  "combination_spec": {
+    "prompt": false,
+    "rag_k": 0,
+    "thinking": false,
+    "reflect": false,
+    "legacy_rag": false
+  },
+  "results": {
+    "exp5": {
+      "overall": {
+        "n": 35,
+        "delta": -0.22285714285714284,
+        "lo95": -0.34285714285714286,
+        "hi95": -0.11428571428571427
+      },
+      "correctness": {
+        "n": 35,
+        "delta": -0.14285714285714285,
+        "lo95": -0.3142857142857143,
+        "hi95": 0.0
+      },
+      "qualifies": false,
+      "spec": {
+        "prompt": true,
+        "rag_k": 0,
+        "thinking": false,
+        "reflect": false,
+        "legacy_rag": false
+      }
+    },
+    "rag5": {
+      "overall": {
+        "n": 35,
+        "delta": -0.028571428571428564,
+        "lo95": -0.11999999999999998,
+        "hi95": 0.05714285714285712
+      },
+      "correctness": {
+        "n": 35,
+        "delta": 0.14285714285714285,
+        "lo95": -0.05714285714285714,
+        "hi95": 0.37142857142857144
+      },
+      "qualifies": false,
+      "spec": {
+        "prompt": false,
+        "rag_k": 5,
+        "thinking": false,
+        "reflect": false,
+        "legacy_rag": false
+      }
+    },
+    "exp4": {
+      "overall": {
+        "n": 35,
+        "delta": -0.022857142857142788,
+        "lo95": -0.2285714285714285,
+        "hi95": 0.17714285714285719
+      },
+      "correctness": {
+        "n": 35,
+        "delta": -0.05714285714285714,
+        "lo95": -0.34285714285714286,
+        "hi95": 0.2
+      },
+      "qualifies": false,
+      "spec": {
+        "prompt": false,
+        "rag_k": 0,
+        "thinking": true,
+        "reflect": false,
+        "legacy_rag": false
+      }
+    },
+    "exp7": {
+      "overall": {
+        "n": 35,
+        "delta": -0.10857142857142857,
+        "lo95": -0.3257142857142857,
+        "hi95": 0.0
+      },
+      "correctness": {
+        "n": 35,
+        "delta": -0.08571428571428572,
+        "lo95": -0.34285714285714286,
+        "hi95": 0.08571428571428572
+      },
+      "qualifies": false,
+      "spec": {
+        "prompt": false,
+        "rag_k": 0,
+        "thinking": false,
+        "reflect": true,
+        "legacy_rag": false
+      }
+    }
+  },
+  "pilot_score_sha": "444a05b711d95453cc334009969f3e44633108cf55716287b8e39591cb1bff64"
+}

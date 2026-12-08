@@ -1,0 +1,232 @@
+{
+  "inputs": {
+    "config": {
+      "base_model": "models/Qwen3-8B",
+      "precision": "bf16",
+      "max_final_tokens": 512,
+      "thinking_tokens": 320,
+      "thinking_sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20
+      },
+      "rag_top_k_candidates": [
+        1,
+        3,
+        5
+      ],
+      "rag_context_tokens": 1536,
+      "reflection_max_tokens": 384,
+      "seed": 42,
+      "pilot_per_topic": 5,
+      "confirm_per_topic": 3,
+      "selection_min_improvement": 0.02,
+      "selection_correctness_tolerance": 0.02,
+      "bootstrap_draws": 5000,
+      "batch_size": 1,
+      "concurrency": 1,
+      "gpu_uuid": "<local-gpu-uuid>",
+      "soft_temp_c": 68,
+      "stop_temp_c": 78,
+      "min_sample_cooldown_s": 1.0,
+      "token_pace_s": 0.055,
+      "sample_cooldown_generation_fraction": 0.25,
+      "total_budget_cny": 25.0,
+      "stop_budget_cny": 23.5
+    },
+    "files": {
+      "inference_optimizations/plan.py": "1107a3633175fc50cd572ef47ac3ee1e4d1a16e9d20c7611e649ea3dbf11efc5",
+      "inference_optimizations/infer.py": "bebe673c2184d1dbc8935bce427154337605b335c327769ff933ea5e66e58266",
+      "configs/eval_lock.json": "c7bc69b9b97b24167465c4b979e6678eda4b8e22eebcf86b761717b7bc973a55",
+      "rag/manifest.json": "449eee4e89d0177c78bfbc8dd96808e2fab6feb999797a898af037b34f3cb7e2",
+      "processed/val.jsonl": "0203bf7f7dc247d69acca8a2785b535c4f16fdf8b453fa3b32ad8b1d8a0d8171",
+      "outputs/baseline2.jsonl": "58e0a463ec8535aae4e5c3749bab791fd33787a8b53e4f38d5e49754b0717ac8"
+    }
+  },
+  "variants": {
+    "base": {
+      "prompt": false,
+      "rag_k": 0,
+      "thinking": false,
+      "reflect": false
+    },
+    "exp5": {
+      "prompt": true,
+      "rag_k": 0,
+      "thinking": false,
+      "reflect": false
+    },
+    "rag1": {
+      "prompt": false,
+      "rag_k": 1,
+      "thinking": false,
+      "reflect": false
+    },
+    "rag3": {
+      "prompt": false,
+      "rag_k": 3,
+      "thinking": false,
+      "reflect": false
+    },
+    "rag5": {
+      "prompt": false,
+      "rag_k": 5,
+      "thinking": false,
+      "reflect": false
+    },
+    "exp4": {
+      "prompt": false,
+      "rag_k": 0,
+      "thinking": true,
+      "reflect": false
+    },
+    "exp7": {
+      "prompt": false,
+      "rag_k": 0,
+      "thinking": false,
+      "reflect": true
+    }
+  },
+  "cases": [
+    [
+      "rolecs_07129",
+      "a10356b954ec7bd281b36aeaa3956504ec8895cb069340a7c47b3ced256ba512"
+    ],
+    [
+      "rolecs_11128",
+      "a9be4c6f138b74cdceaa27bff4f7f4df68c89cbfedbf22e26af5c90e2cb3d89e"
+    ],
+    [
+      "rolecs_02926",
+      "a0ebf7edd42e33341fb09c676b51f0eb8cc8b700f7402a568a84667e9df5fe64"
+    ],
+    [
+      "rolecs_05926",
+      "2e283a729a49c12b6cff89db8f5b1ea760db516daf190739803f17f745ec95de"
+    ],
+    [
+      "rolecs_02315",
+      "96537f638b71667ca18e73179241754d2f61c6562dfa4c64d99bb18a453ab3f1"
+    ],
+    [
+      "rolecs_06063",
+      "35daaa5240d02bc253ffe8b7c7c079680bd6873936d60d00fcc5d648d4f3b5c2"
+    ],
+    [
+      "rolecs_09861",
+      "601732dec8079208f4eb7355f7239e6a3ad024148b3c9bb4915015515fb2f63a"
+    ],
+    [
+      "rolecs_00172",
+      "84cbcf95f0fa0b5dbb30b732022e9b8133c9cc5edb0ac55d53b165068beb01c4"
+    ],
+    [
+      "rolecs_04046",
+      "7188e347978baff2727e99da3a52f4f695eea1b52d32141c9f50df16cdea4838"
+    ],
+    [
+      "rolecs_07530",
+      "f59bb08e57d82837fe9f4fa99f6c305ae38987a29eac470c25c7a4ae874fa8e3"
+    ],
+    [
+      "rolecs_04276",
+      "d9368ed4798ec175e37ef47067feeed7c0e96acf644ff05916e5b3d1d94fa0b2"
+    ],
+    [
+      "rolecs_00473",
+      "a19f4af132bd29c5916cde5801de44a915bc484fc691384027dc1cee74474008"
+    ],
+    [
+      "rolecs_08729",
+      "3cbab69f615bb7bf78e6efde2c6133d914ba5024e4f4ef6768b2473cefc69eea"
+    ],
+    [
+      "rolecs_00040",
+      "1dcc8ae7706140a32179c0edaf2149258a2e5292f65799e6b1e93f289b92b1aa"
+    ],
+    [
+      "rolecs_02286",
+      "7318eb60557acb2ecdbd8ba24a6888d0bf23b8bb2a2333a339946c99d9847d77"
+    ],
+    [
+      "rolecs_08911",
+      "b27c4fc4ad46f172ae238189860e71b010a82ced183f6dcaeac097ccdb954f97"
+    ],
+    [
+      "rolecs_01469",
+      "fe6604cbd6c73f66535d22aef2a88d91646a5162108f20e7795dfae1ce035bae"
+    ],
+    [
+      "rolecs_06761",
+      "4be582ba01f0c0771610af7fb6bb46b3d063060aba4c441205281fd300b4c575"
+    ],
+    [
+      "rolecs_03462",
+      "3d675673f0a046715d3b37139ebddfe8ae99aec3a96af1488556e2c800fd86af"
+    ],
+    [
+      "rolecs_05136",
+      "50a727dee95ca282fb5b0732a9a9d91182ffa0ce23c24aa505dec20f8f97592d"
+    ],
+    [
+      "rolecs_10805",
+      "f846f0031f96399e950a61c036e9d69d56f66470e476d30fe3c7a3427560835e"
+    ],
+    [
+      "rolecs_07809",
+      "8fb157c931d34187b012a72531542006602a5bea1c72701a5c40957686ec352a"
+    ],
+    [
+      "rolecs_00899",
+      "6670964e1efbd65dcdb1956f4fb536040f27ec662ccd032a9ca4ee7bf0a998a6"
+    ],
+    [
+      "rolecs_09950",
+      "eed76d77635c05b72d70ee7118ce4ce40a5530480921644c685a117cd3848a26"
+    ],
+    [
+      "rolecs_06728",
+      "0fe281060cb48acd183a44874ae157dabac331a869ec0e4a317e7a454336ec63"
+    ],
+    [
+      "rolecs_08805",
+      "6a961817fe56b06c319b99207b8f09cbde1c4170177c37d3f9c6ade82a983afd"
+    ],
+    [
+      "rolecs_04468",
+      "eb300a440bb03795f986e7b79918fd52afa8a7e67eb06b91377ac22a86911728"
+    ],
+    [
+      "rolecs_01902",
+      "603005437719d5e8f89848ad81455f75a51c62016680fc27ba9304a9fdd3ad38"
+    ],
+    [
+      "rolecs_11092",
+      "b71755f94ed3295e6f408742a72b831b81ae933e55a4746b1e5c2068394dac74"
+    ],
+    [
+      "rolecs_03774",
+      "1d3811e6d6842dbb44bc851436866f819483d3c93e212212d2ad20efeb3f5a02"
+    ],
+    [
+      "rolecs_07418",
+      "cff6f3b389b2767491d29f31333f859b39cf51a0a374b9027e2e666b7866904e"
+    ],
+    [
+      "rolecs_06234",
+      "bcbf69b4d3ec7f4ca179441819a7aceffc417b72e1211560a17b0eed6b602689"
+    ],
+    [
+      "rolecs_07009",
+      "eda08c2a2bb2accb2a080123aca329605013917b6af43914d7a32e5f4888a6da"
+    ],
+    [
+      "rolecs_10166",
+      "adb3cee0ee4f8c9490e667cd3c1f78f86e532a0f993049b5edf95daebed7af68"
+    ],
+    [
+      "rolecs_08286",
+      "680d5f63afd1c4c1cfa518c91018a290886eeb50c907631cf8037eb4d640d2b4"
+    ]
+  ]
+}

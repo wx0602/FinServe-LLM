@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scores"
+  ],
+  "properties": {
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_id",
+          "metrics",
+          "reason"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "Correctness",
+              "Relevance",
+              "Completeness",
+              "Context Understanding",
+              "Service Quality"
+            ],
+            "properties": {
+              "Correctness": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "Relevance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "Completeness": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "Context Understanding": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "Service Quality": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

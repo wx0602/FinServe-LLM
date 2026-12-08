@@ -1,0 +1,24 @@
+{
+  "base_model": "models/Llama-3.1-8B-Instruct",
+  "precision": "bf16",
+  "max_final_tokens": 512,
+  "rag_top_k_candidates": [
+    5
+  ],
+  "rag_context_tokens": 1536,
+  "reflection_max_tokens": 384,
+  "seed": 42,
+  "pilot_per_topic": 5,
+  "confirm_per_topic": 3,
+  "selection_min_improvement": 0.02,
+  "selection_correctness_tolerance": 0.02,
+  "bootstrap_draws": 5000,
+  "batch_size": 1,
+  "concurrency": 1,
+  "gpu_uuid": "<local-gpu-uuid>",
+  "min_sample_cooldown_s": 1.0,
+  "token_pace_s": 0.055,
+  "sample_cooldown_generation_fraction": 0.25,
+  "total_budget_cny": 25.0,
+  "stop_budget_cny": 23.5
+}

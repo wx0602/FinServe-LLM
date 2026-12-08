@@ -1,0 +1,28 @@
+{
+  "base_url": "https://api.deepseek.com",
+  "baseline_model": "deepseek-flash",
+  "preference_model": "deepseek-flash",
+  "judge_model": "deepseek-v4-pro",
+  "budget_cny": 15,
+  "stop_at_cny": 13.5,
+  "prices_cny_per_million": {
+    "deepseek-flash": {
+      "input_miss": 2,
+      "output": 8,
+      "input_hit": 0.04
+    },
+    "deepseek-v4-pro": {
+      "input_miss": 9,
+      "output": 27,
+      "input_hit": 0.3
+    }
+  },
+  "note": "本实验 API 总预算 15 元，程序停止线 13.5 元。采用官方人民币价格，初始小测全部按高峰和未命中价入账。后续仅在北京时间 18:05～次日 08:55 使用官方空闲价，其他时间按高峰价，所有不确定费用按保守上界预留。",
+  "price_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "price_checked_date": "2026-12-01",
+  "offpeak_discount": 0.5,
+  "offpeak_safe_hours_cn": {
+    "start": "18:05",
+    "end": "08:55"
+  }
+}

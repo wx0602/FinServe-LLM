@@ -1,0 +1,37 @@
+# Credentials and workstation files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+.finance_gpu_locks/
+*.pid
+*.log
+
+# Datasets and experiment artifacts
+data/
+models/
+processed/
+outputs/
+logs/
+adapters/
+rag/
+checkpoint-*/
+*.jsonl
+*.faiss
+*.safetensors
+*.pt
+*.pth
+/second_judge_codex_luna/*/
+/reproducibility/live/
+**/configs/formal_gpu.json
+**/inference_optimizations/configs/formal_lock.json
+**/inference_optimizations/configs/runtime.json
+**/inference_optimizations/configs/audit.json
+**/inference_optimizations/configs/combo_candidate.json

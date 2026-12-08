@@ -1,0 +1,27 @@
+{
+  "index": 1,
+  "uuid": "<local-gpu-uuid>",
+  "name": "NVIDIA GeForce RTX 3090",
+  "temperature_c": 44,
+  "memory_free_mib": 24112,
+  "compute_idle": true,
+  "selection": "Lowest temperature among idle eligible GPUs",
+  "observed_gpus": [
+    {
+      "index": 0,
+      "uuid": "<local-gpu-uuid>",
+      "name": "NVIDIA GeForce RTX 3090",
+      "temperature_c": 56,
+      "memory_free_mib": 23575,
+      "compute_idle": true
+    },
+    {
+      "index": 1,
+      "uuid": "<local-gpu-uuid>",
+      "name": "NVIDIA GeForce RTX 3090",
+      "temperature_c": 44,
+      "memory_free_mib": 24112,
+      "compute_idle": true
+    }
+  ]
+}

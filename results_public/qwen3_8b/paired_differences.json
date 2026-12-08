@@ -1,0 +1,812 @@
+[
+  {
+    "group": "baseline1",
+    "reference": "historical_base",
+    "metric": "overall",
+    "n": 371,
+    "delta": -0.17358490566037735,
+    "lo95": -0.20700808625336922,
+    "hi95": -0.14230458221024275
+  },
+  {
+    "group": "baseline1",
+    "reference": "historical_base",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": -0.01078167115902965,
+    "lo95": -0.04582210242587601,
+    "hi95": 0.0215633423180593
+  },
+  {
+    "group": "baseline1",
+    "reference": "historical_base",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.04851752021563342,
+    "lo95": -0.07816711590296496,
+    "hi95": -0.0215633423180593
+  },
+  {
+    "group": "baseline1",
+    "reference": "historical_base",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": -0.5094339622641509,
+    "lo95": -0.5822776280323451,
+    "hi95": -0.4393530997304582
+  },
+  {
+    "group": "baseline1",
+    "reference": "historical_base",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": -0.08355795148247978,
+    "lo95": -0.12129380053908356,
+    "hi95": -0.05121293800539083
+  },
+  {
+    "group": "baseline1",
+    "reference": "historical_base",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": -0.215633423180593,
+    "lo95": -0.261455525606469,
+    "hi95": -0.16981132075471697
+  },
+  {
+    "group": "baseline2",
+    "reference": "historical_base",
+    "metric": "overall",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0
+  },
+  {
+    "group": "baseline2",
+    "reference": "historical_base",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0
+  },
+  {
+    "group": "baseline2",
+    "reference": "historical_base",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0
+  },
+  {
+    "group": "baseline2",
+    "reference": "historical_base",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0
+  },
+  {
+    "group": "baseline2",
+    "reference": "historical_base",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0
+  },
+  {
+    "group": "baseline2",
+    "reference": "historical_base",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0
+  },
+  {
+    "group": "exp1",
+    "reference": "historical_base",
+    "metric": "overall",
+    "n": 371,
+    "delta": -0.09380053908355794,
+    "lo95": -0.12614555256064694,
+    "hi95": -0.06253369272237197
+  },
+  {
+    "group": "exp1",
+    "reference": "historical_base",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": -0.02425876010781671,
+    "lo95": -0.06199460916442048,
+    "hi95": 0.01078167115902965
+  },
+  {
+    "group": "exp1",
+    "reference": "historical_base",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.016172506738544475,
+    "lo95": -0.0431266846361186,
+    "hi95": 0.01078167115902965
+  },
+  {
+    "group": "exp1",
+    "reference": "historical_base",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": -0.29380053908355797,
+    "lo95": -0.37735849056603776,
+    "hi95": -0.21293800539083557
+  },
+  {
+    "group": "exp1",
+    "reference": "historical_base",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": -0.06199460916442048,
+    "lo95": -0.10242587601078167,
+    "hi95": -0.02425876010781671
+  },
+  {
+    "group": "exp1",
+    "reference": "historical_base",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": -0.07277628032345014,
+    "lo95": -0.1078167115902965,
+    "hi95": -0.04043126684636118
+  },
+  {
+    "group": "exp2",
+    "reference": "historical_base",
+    "metric": "overall",
+    "n": 371,
+    "delta": -0.0959568733153639,
+    "lo95": -0.1256064690026954,
+    "hi95": -0.06846361185983829
+  },
+  {
+    "group": "exp2",
+    "reference": "historical_base",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": -0.005390835579514825,
+    "lo95": -0.0431266846361186,
+    "hi95": 0.029649595687331536
+  },
+  {
+    "group": "exp2",
+    "reference": "historical_base",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.016172506738544475,
+    "lo95": -0.04043126684636118,
+    "hi95": 0.008086253369272238
+  },
+  {
+    "group": "exp2",
+    "reference": "historical_base",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": -0.3288409703504043,
+    "lo95": -0.40970350404312667,
+    "hi95": -0.25336927223719674
+  },
+  {
+    "group": "exp2",
+    "reference": "historical_base",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": -0.0673854447439353,
+    "lo95": -0.10512129380053908,
+    "hi95": -0.03234501347708895
+  },
+  {
+    "group": "exp2",
+    "reference": "historical_base",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": -0.06199460916442048,
+    "lo95": -0.09433962264150944,
+    "hi95": -0.029649595687331536
+  },
+  {
+    "group": "exp3",
+    "reference": "historical_base",
+    "metric": "overall",
+    "n": 371,
+    "delta": -0.08140161725067387,
+    "lo95": -0.11536388140161727,
+    "hi95": -0.05013477088948788
+  },
+  {
+    "group": "exp3",
+    "reference": "historical_base",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": -0.013477088948787063,
+    "lo95": -0.04851752021563342,
+    "hi95": 0.018867924528301886
+  },
+  {
+    "group": "exp3",
+    "reference": "historical_base",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.029649595687331536,
+    "lo95": -0.06199460916442048,
+    "hi95": 0.0
+  },
+  {
+    "group": "exp3",
+    "reference": "historical_base",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": -0.24258760107816713,
+    "lo95": -0.3261455525606469,
+    "hi95": -0.16172506738544473
+  },
+  {
+    "group": "exp3",
+    "reference": "historical_base",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": -0.0646900269541779,
+    "lo95": -0.1078167115902965,
+    "hi95": -0.026954177897574125
+  },
+  {
+    "group": "exp3",
+    "reference": "historical_base",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": -0.05660377358490566,
+    "lo95": -0.09164420485175202,
+    "hi95": -0.02425876010781671
+  },
+  {
+    "group": "exp4",
+    "reference": "unified_new_panel_anchor",
+    "metric": "overall",
+    "n": 371,
+    "delta": -0.030188679245282977,
+    "lo95": -0.06254716981132072,
+    "hi95": -0.0005390835579514362
+  },
+  {
+    "group": "exp4",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": -0.09973045822102426,
+    "lo95": -0.14555256064690028,
+    "hi95": -0.05660377358490566
+  },
+  {
+    "group": "exp4",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.05660377358490566,
+    "lo95": -0.0862533692722372,
+    "hi95": -0.029649595687331536
+  },
+  {
+    "group": "exp4",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": 0.1293800539083558,
+    "lo95": 0.0646900269541779,
+    "hi95": 0.19137466307277629
+  },
+  {
+    "group": "exp4",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": -0.04582210242587601,
+    "lo95": -0.07816711590296496,
+    "hi95": -0.016172506738544475
+  },
+  {
+    "group": "exp4",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": -0.07816711590296496,
+    "lo95": -0.11320754716981132,
+    "hi95": -0.04582210242587601
+  },
+  {
+    "group": "exp4",
+    "reference": "historical_base",
+    "metric": "overall",
+    "n": 371,
+    "delta": -0.06253369272237196,
+    "lo95": -0.10889487870619943,
+    "hi95": -0.018328840970350386
+  },
+  {
+    "group": "exp4",
+    "reference": "historical_base",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": -0.14555256064690028,
+    "lo95": -0.20754716981132076,
+    "hi95": -0.0862533692722372
+  },
+  {
+    "group": "exp4",
+    "reference": "historical_base",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.05929919137466307,
+    "lo95": -0.10242587601078167,
+    "hi95": -0.018867924528301886
+  },
+  {
+    "group": "exp4",
+    "reference": "historical_base",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": 0.03504043126684636,
+    "lo95": -0.04582210242587601,
+    "hi95": 0.11320754716981132
+  },
+  {
+    "group": "exp4",
+    "reference": "historical_base",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": -0.05121293800539083,
+    "lo95": -0.09703504043126684,
+    "hi95": -0.005390835579514825
+  },
+  {
+    "group": "exp4",
+    "reference": "historical_base",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": -0.09164420485175202,
+    "lo95": -0.13746630727762804,
+    "hi95": -0.04851752021563342
+  },
+  {
+    "group": "exp5",
+    "reference": "unified_new_panel_anchor",
+    "metric": "overall",
+    "n": 371,
+    "delta": -0.05660377358490566,
+    "lo95": -0.08086253369272237,
+    "hi95": -0.03557951482479785
+  },
+  {
+    "group": "exp5",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": -0.026954177897574125,
+    "lo95": -0.05660377358490566,
+    "hi95": 0.0
+  },
+  {
+    "group": "exp5",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.02425876010781671,
+    "lo95": -0.04582210242587601,
+    "hi95": -0.008086253369272238
+  },
+  {
+    "group": "exp5",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": -0.13746630727762804,
+    "lo95": -0.18598382749326145,
+    "hi95": -0.09164420485175202
+  },
+  {
+    "group": "exp5",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": -0.03773584905660377,
+    "lo95": -0.06199460916442048,
+    "hi95": -0.016172506738544475
+  },
+  {
+    "group": "exp5",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": -0.05660377358490566,
+    "lo95": -0.08355795148247978,
+    "hi95": -0.03234501347708895
+  },
+  {
+    "group": "exp5",
+    "reference": "historical_base",
+    "metric": "overall",
+    "n": 371,
+    "delta": -0.08894878706199465,
+    "lo95": -0.13045822102425875,
+    "hi95": -0.04690026954177899
+  },
+  {
+    "group": "exp5",
+    "reference": "historical_base",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": -0.07277628032345014,
+    "lo95": -0.11859838274932614,
+    "hi95": -0.026954177897574125
+  },
+  {
+    "group": "exp5",
+    "reference": "historical_base",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.026954177897574125,
+    "lo95": -0.0646900269541779,
+    "hi95": 0.01078167115902965
+  },
+  {
+    "group": "exp5",
+    "reference": "historical_base",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": -0.23180592991913745,
+    "lo95": -0.31536388140161725,
+    "hi95": -0.14555256064690028
+  },
+  {
+    "group": "exp5",
+    "reference": "historical_base",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": -0.0431266846361186,
+    "lo95": -0.0862533692722372,
+    "hi95": 0.0
+  },
+  {
+    "group": "exp5",
+    "reference": "historical_base",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": -0.07008086253369272,
+    "lo95": -0.1078167115902965,
+    "hi95": -0.029649595687331536
+  },
+  {
+    "group": "exp6",
+    "reference": "unified_new_panel_anchor",
+    "metric": "overall",
+    "n": 371,
+    "delta": -0.029110512129380043,
+    "lo95": -0.05822102425876009,
+    "hi95": -0.004299191374663247
+  },
+  {
+    "group": "exp6",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": -0.05660377358490566,
+    "lo95": -0.09433962264150944,
+    "hi95": -0.02425876010781671
+  },
+  {
+    "group": "exp6",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.029649595687331536,
+    "lo95": -0.05660377358490566,
+    "hi95": -0.005390835579514825
+  },
+  {
+    "group": "exp6",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": 0.01078167115902965,
+    "lo95": -0.04043126684636118,
+    "hi95": 0.05929919137466307
+  },
+  {
+    "group": "exp6",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": -0.03773584905660377,
+    "lo95": -0.07008086253369272,
+    "hi95": -0.01078167115902965
+  },
+  {
+    "group": "exp6",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": -0.03234501347708895,
+    "lo95": -0.05660377358490566,
+    "hi95": -0.01078167115902965
+  },
+  {
+    "group": "exp6",
+    "reference": "historical_base",
+    "metric": "overall",
+    "n": 371,
+    "delta": -0.06145552560646901,
+    "lo95": -0.10566037735849056,
+    "hi95": -0.01994609164420486
+  },
+  {
+    "group": "exp6",
+    "reference": "historical_base",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": -0.10242587601078167,
+    "lo95": -0.15633423180592992,
+    "hi95": -0.05121293800539083
+  },
+  {
+    "group": "exp6",
+    "reference": "historical_base",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.03234501347708895,
+    "lo95": -0.07277628032345014,
+    "hi95": 0.005390835579514825
+  },
+  {
+    "group": "exp6",
+    "reference": "historical_base",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": -0.08355795148247978,
+    "lo95": -0.16172506738544473,
+    "hi95": -0.008086253369272238
+  },
+  {
+    "group": "exp6",
+    "reference": "historical_base",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": -0.0431266846361186,
+    "lo95": -0.0889487870619946,
+    "hi95": 0.0026954177897574125
+  },
+  {
+    "group": "exp6",
+    "reference": "historical_base",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": -0.04582210242587601,
+    "lo95": -0.0862533692722372,
+    "hi95": -0.008086253369272238
+  },
+  {
+    "group": "exp7",
+    "reference": "unified_new_panel_anchor",
+    "metric": "overall",
+    "n": 371,
+    "delta": 0.015094339622641518,
+    "lo95": 0.006469002695417793,
+    "hi95": 0.0247978436657682
+  },
+  {
+    "group": "exp7",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": 0.008086253369272238,
+    "lo95": 0.0,
+    "hi95": 0.018867924528301886
+  },
+  {
+    "group": "exp7",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.0026954177897574125,
+    "lo95": -0.008086253369272238,
+    "hi95": 0.0
+  },
+  {
+    "group": "exp7",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": 0.0673854447439353,
+    "lo95": 0.04043126684636118,
+    "hi95": 0.09703504043126684
+  },
+  {
+    "group": "exp7",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": 0.0026954177897574125,
+    "lo95": -0.005390835579514825,
+    "hi95": 0.01078167115902965
+  },
+  {
+    "group": "exp7",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": -0.01078167115902965,
+    "hi95": 0.01078167115902965
+  },
+  {
+    "group": "exp7",
+    "reference": "historical_base",
+    "metric": "overall",
+    "n": 371,
+    "delta": -0.01725067385444745,
+    "lo95": -0.051752021563342326,
+    "hi95": 0.01671159029649594
+  },
+  {
+    "group": "exp7",
+    "reference": "historical_base",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": -0.03773584905660377,
+    "lo95": -0.07277628032345014,
+    "hi95": -0.0026954177897574125
+  },
+  {
+    "group": "exp7",
+    "reference": "historical_base",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.005390835579514825,
+    "lo95": -0.03773584905660377,
+    "hi95": 0.026954177897574125
+  },
+  {
+    "group": "exp7",
+    "reference": "historical_base",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": -0.026954177897574125,
+    "lo95": -0.09703504043126684,
+    "hi95": 0.0431266846361186
+  },
+  {
+    "group": "exp7",
+    "reference": "historical_base",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": -0.0026954177897574125,
+    "lo95": -0.037803234501347684,
+    "hi95": 0.03504043126684636
+  },
+  {
+    "group": "exp7",
+    "reference": "historical_base",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": -0.013477088948787063,
+    "lo95": -0.04582210242587601,
+    "hi95": 0.018867924528301886
+  },
+  {
+    "group": "exp8",
+    "reference": "unified_new_panel_anchor",
+    "metric": "overall",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0
+  },
+  {
+    "group": "exp8",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0
+  },
+  {
+    "group": "exp8",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0
+  },
+  {
+    "group": "exp8",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0
+  },
+  {
+    "group": "exp8",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0
+  },
+  {
+    "group": "exp8",
+    "reference": "unified_new_panel_anchor",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0
+  },
+  {
+    "group": "exp8",
+    "reference": "historical_base",
+    "metric": "overall",
+    "n": 371,
+    "delta": -0.03234501347708897,
+    "lo95": -0.06630727762803237,
+    "hi95": 0.001630727762803033
+  },
+  {
+    "group": "exp8",
+    "reference": "historical_base",
+    "metric": "Correctness",
+    "n": 371,
+    "delta": -0.04582210242587601,
+    "lo95": -0.08086253369272237,
+    "hi95": -0.01078167115902965
+  },
+  {
+    "group": "exp8",
+    "reference": "historical_base",
+    "metric": "Relevance",
+    "n": 371,
+    "delta": -0.0026954177897574125,
+    "lo95": -0.03504043126684636,
+    "hi95": 0.029649595687331536
+  },
+  {
+    "group": "exp8",
+    "reference": "historical_base",
+    "metric": "Completeness",
+    "n": 371,
+    "delta": -0.09433962264150944,
+    "lo95": -0.16442048517520216,
+    "hi95": -0.02425876010781671
+  },
+  {
+    "group": "exp8",
+    "reference": "historical_base",
+    "metric": "Context Understanding",
+    "n": 371,
+    "delta": -0.005390835579514825,
+    "lo95": -0.04043126684636118,
+    "hi95": 0.03234501347708895
+  },
+  {
+    "group": "exp8",
+    "reference": "historical_base",
+    "metric": "Service Quality",
+    "n": 371,
+    "delta": -0.013477088948787063,
+    "lo95": -0.04582210242587601,
+    "hi95": 0.01623989218328743
+  }
+]

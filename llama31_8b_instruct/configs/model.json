@@ -1,0 +1,15 @@
+{
+  "model_name": "Llama-3.1-8B-Instruct",
+  "model_path": "models/Llama-3.1-8B-Instruct",
+  "upstream": "meta-llama/Llama-3.1-8B-Instruct",
+  "per_device_train_batch_size": 1,
+  "gradient_accumulation": 16,
+  "effective_batch_size": 16,
+  "chat_template": "Llama native",
+  "chat_date": "26 Jul 2024",
+  "assistant_eot_id": 128009,
+  "dpo_eos": "TRL appends one end-of-turn ID to each completion",
+  "exp4": "N/A",
+  "exp8": "Pending independent RoleCS scoring",
+  "judge": "Paused by user"
+}

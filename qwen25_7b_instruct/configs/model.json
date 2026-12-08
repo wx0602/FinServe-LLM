@@ -1,0 +1,13 @@
+{
+  "model_name": "Qwen2.5-7B-Instruct",
+  "model_path": "models/Qwen2.5-7B-Instruct",
+  "upstream": "Qwen/Qwen2.5-7B-Instruct",
+  "per_device_train_batch_size": 1,
+  "gradient_accumulation": 16,
+  "effective_batch_size": 16,
+  "training_parameter_notes": {
+    "reduced_microbatch_vs_1_7b": "Larger BF16 model on the same single RTX 3090; uses the 8B microbatch and preserves the effective batch.",
+    "template": "Native Qwen2.5; assistant text and EOS contribute to SFT loss.",
+    "exp4": "N/A; no Thinking experiment."
+  }
+}

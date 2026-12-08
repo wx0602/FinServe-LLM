@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "raw_train_dialogues": 11232,
+  "train": 10109,
+  "validation": 1123,
+  "cross_dataset_pair_overlap_excluded": [],
+  "evaluation_dialogues": 371,
+  "evaluation_rule": "last eligible customer-to-agent reply per CSConv dialogue; stratified round-robin order",
+  "sha256": {
+    "CSConv.json": "b069e911eee8b1712e1576176e8109469a11b036220c6f6f19bdec5b4d1d49a5",
+    "RoleCS.json": "a29aca1d411c25e49e8641fca4e5ae4f53e6cb874ca1f6ba12826e4d5c54af1c"
+  }
+}

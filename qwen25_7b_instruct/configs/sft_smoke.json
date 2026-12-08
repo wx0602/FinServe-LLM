@@ -1,0 +1,22 @@
+{
+  "stage": "sft",
+  "smoke": true,
+  "base_model": "models/Qwen2.5-7B-Instruct",
+  "seed": 42,
+  "precision": "bf16",
+  "quantization": null,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "max_length": 2048,
+  "batch_per_device": 1,
+  "gradient_accumulation_steps": 16,
+  "effective_batch": 16,
+  "resumed_from": null,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "save_strategy": "no",
+  "chat_template": "qwen2.5-native",
+  "world_size": 1,
+  "microstep_cooldown_s": 0.35
+}

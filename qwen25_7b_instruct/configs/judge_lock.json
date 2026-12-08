@@ -1,0 +1,28 @@
+{
+  "base_url": "https://api.deepseek.com",
+  "requested_model": "deepseek-v4-pro",
+  "response_model": "deepseek-v4-pro",
+  "revision": "DeepSeek-V4-Pro-0813",
+  "revision_source_kind": "official_model_mapping",
+  "revision_evidence": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (2026-12-05)",
+  "tariff_evidence": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (2026-12-05)",
+  "prices_cny_per_million": {
+    "input_miss": 9,
+    "input_hit": 0.3,
+    "output": 27
+  },
+  "official_offpeak_multiplier": 0.5,
+  "system_fingerprint": "d400d062347a13495558bb956f2a0a0c",
+  "rubric_sha256": "24c4415dbda070b333fb41bd57b4858f5445d869da3a63113d050a7686afc65b",
+  "settings": {
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1400
+  },
+  "smoke_payload_hash": "ae01145d9ad321425cb1d65de329dbae5d358a8f8929626beacae53eee9547a4"
+}
