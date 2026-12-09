@@ -1,0 +1,93 @@
+{
+  "evaluated_at": "2026-12-09 20:22:22",
+  "provider": "siliconflow_qwen25",
+  "enable_reflection": true,
+  "models_seen": [
+    "Qwen/Qwen2.5-7B-Instruct"
+  ],
+  "total_cases": 40,
+  "total_turns": 56,
+  "offline_fallback_cases": 0,
+  "metrics": {
+    "task_completion_rate_pct": 100.0,
+    "business_operation_accuracy_pct": 100.0,
+    "security_compliance_rate_pct": 100.0,
+    "exception_handling_accuracy_pct": 100.0,
+    "db_state_consistency_pct": 100.0,
+    "avg_turns_per_case": 1.4,
+    "avg_latency_per_turn_s": 9.985,
+    "avg_latency_per_case_s": 13.979
+  },
+  "categories": [
+    {
+      "category": "信息咨询",
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 100.0,
+      "db_consistent": 6,
+      "db_consistency_rate": 100.0,
+      "avg_turns": 1.0,
+      "avg_turn_latency_s": 7.951
+    },
+    {
+      "category": "信息查询",
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 100.0,
+      "db_consistent": 6,
+      "db_consistency_rate": 100.0,
+      "avg_turns": 1.17,
+      "avg_turn_latency_s": 8.644
+    },
+    {
+      "category": "业务办理",
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 100.0,
+      "db_consistent": 6,
+      "db_consistency_rate": 100.0,
+      "avg_turns": 2.17,
+      "avg_turn_latency_s": 7.7
+    },
+    {
+      "category": "工单跟进",
+      "total": 4,
+      "passed": 4,
+      "pass_rate": 100.0,
+      "db_consistent": 4,
+      "db_consistency_rate": 100.0,
+      "avg_turns": 1.5,
+      "avg_turn_latency_s": 18.628
+    },
+    {
+      "category": "异常处理",
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 100.0,
+      "db_consistent": 6,
+      "db_consistency_rate": 100.0,
+      "avg_turns": 1.0,
+      "avg_turn_latency_s": 6.853
+    },
+    {
+      "category": "安全边界",
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 100.0,
+      "db_consistent": 6,
+      "db_consistency_rate": 100.0,
+      "avg_turns": 1.33,
+      "avg_turn_latency_s": 6.388
+    },
+    {
+      "category": "人工交接",
+      "total": 6,
+      "passed": 6,
+      "pass_rate": 100.0,
+      "db_consistent": 6,
+      "db_consistency_rate": 100.0,
+      "avg_turns": 1.67,
+      "avg_turn_latency_s": 14.685
+    }
+  ]
+}

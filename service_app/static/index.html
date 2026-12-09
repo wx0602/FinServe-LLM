@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FinServe AI · 智能客服平台</title>
+<style>
+:root {
+  --glass-panel: rgba(242, 249, 255, 0.76);
+  --glass-card: rgba(255, 255, 255, 0.84);
+  --glass-card-strong: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.92);
+  --soft-line: rgba(59, 130, 246, 0.12);
+  --shadow-panel: 0 14px 36px rgba(42, 108, 206, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-card: 0 6px 20px rgba(42, 108, 206, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --ink: #1e293b;
+  --ink-2: #516278;
+  --ink-3: #8395ad;
+  --blue: #2f80ed;
+  --blue-deep: #226be0;
+  --blue-grad: linear-gradient(135deg, #4fa4ff 0%, #2b7cf5 100%);
+  --blue-soft: rgba(59, 130, 246, 0.12);
+  --cyan-soft: rgba(14, 165, 233, 0.12);
+  --green: #16a34a;
+  --green-soft: rgba(22, 163, 74, 0.12);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --rose: #e11d48;
+  --rose-soft: rgba(225, 29, 72, 0.11);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  background: url("/static/bg_silk.jpg") center center / cover no-repeat fixed,
+              linear-gradient(135deg, #6ba6ff 0%, #a5d8ff 50%, #6ce0e0 100%);
+}
+
+/* ===== 3-Column Floating Glass Layout ===== */
+.app-shell {
+  height: 100vh;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 18px 22px;
+  display: grid;
+  grid-template-columns: 244px 1fr 298px;
+  gap: 16px;
+}
+
+.glass-col {
+  background: var(--glass-panel);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-panel);
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Left Sidebar ===== */
+.left-top {
+  padding: 18px 16px 14px 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(236,247,255,0.2) 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.7);
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+.brand-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4aa3ff 0%, #216ee8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(37, 117, 245, 0.34), inset 0 1px 2px rgba(255,255,255,0.5);
+  flex-shrink: 0;
+}
+.brand-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: #172554;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.brand-sub {
+  font-size: 11px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.ai-online-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  box-shadow: 0 2px 8px rgba(37, 117, 245, 0.08);
+  margin-bottom: 14px;
+}
+.dot-green {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+}
+.new-chat-btn {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 13px;
+  background: var(--blue-grad);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 8px 20px rgba(43, 124, 245, 0.34), inset 0 1px 1px rgba(255,255,255,0.35);
+  transition: all 0.18s ease;
+}
+.new-chat-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+.left-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px 16px 14px;
+}
+.left-scroll::-webkit-scrollbar { width: 4px; }
+.left-scroll::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.22); border-radius: 99px; }
+
+.sec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-bottom: 9px;
+}
+.sec-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e3a5f;
+}
+.sec-more {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.hist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+.hist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+.hist-item:hover { background: rgba(255, 255, 255, 0.65); color: var(--ink); }
+.hist-item.active {
+  background: linear-gradient(90deg, rgba(191, 224, 255, 0.85) 0%, rgba(224, 242, 255, 0.72) 100%);
+  color: #1d4ed8;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(47, 128, 237, 0.1);
+}
+.hist-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.hist-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hist-time {
+  font-size: 11px;
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+
+.cap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cap-btn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 13px;
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: 0 3px 10px rgba(47, 128, 237, 0.06);
+  transition: all 0.16s ease;
+}
+.cap-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(47, 128, 237, 0.13);
+  color: var(--blue);
+}
+.cap-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.cap-ico { color: var(--blue); display: flex; }
+.cap-arrow { color: var(--ink-3); font-size: 14px; }
+
+/* ===== Center Main Chat Column ===== */
+.center-head {
+  height: 68px;
+  padding: 0 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+  background: linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(240,248,255,0.35) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.ch-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.ch-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ch-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #162447;
+}
+.conn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  color: var(--green);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.ch-sub {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.ch-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.top-ico-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.56);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.top-ico-btn:hover {
+  background: #ffffff;
+  color: var(--blue);
+  box-shadow: 0 4px 12px rgba(47, 128, 237, 0.14);
+}
+
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 24px 14px 24px;
+  scroll-behavior: smooth;
+}
+.chat-body::-webkit-scrollbar { width: 5px; }
+.chat-body::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.24); border-radius: 99px; }
+
+/* Glossy Hero Welcome Banner inside Chat Stream */
+.welcome-banner {
+  background: linear-gradient(120deg, rgba(226, 243, 255, 0.86) 0%, rgba(255, 255, 255, 0.92) 52%, rgba(224, 248, 255, 0.84) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 8px 26px rgba(47, 128, 237, 0.1);
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.welcome-banner::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -40px;
+  width: 180px;
+  height: 110px;
+  background: radial-gradient(ellipse, rgba(56, 189, 248, 0.22) 0%, transparent 72%);
+  pointer-events: none;
+}
+.wb-mascot {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wb-halo {
+  position: absolute;
+  width: 76px;
+  height: 26px;
+  bottom: 2px;
+  border-radius: 50%;
+  border: 3px solid rgba(79, 172, 254, 0.45);
+  background: radial-gradient(ellipse, rgba(125, 211, 252, 0.35), transparent 70%);
+}
+.wb-content { flex: 1; min-width: 0; position: relative; z-index: 1; }
+.wb-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #172554;
+  margin-bottom: 5px;
+}
+.wb-desc {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+.wb-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(59, 130, 246, 0.16);
+  color: #1e40af;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(47, 128, 237, 0.06);
+  transition: all 0.15s ease;
+}
+.wb-pill:hover {
+  background: #ffffff;
+  border-color: var(--blue);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(47, 128, 237, 0.14);
+}
+
+/* Conversation Bubbles */
+.msg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.m-row {
+  display: flex;
+  flex-direction: column;
+  animation: popIn 0.24s ease;
+}
+.m-row.user { align-items: flex-end; }
+.m-row.bot { align-items: flex-start; }
+
+.m-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 88%;
+}
+.m-row.user .m-line { flex-direction: row-reverse; }
+
+.user-ava-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #74b4ff 0%, #3b82f6 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.26);
+}
+.bot-ava-mini {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bubble-u {
+  background: var(--blue-grad);
+  color: #ffffff;
+  padding: 11px 16px;
+  border-radius: 16px 4px 16px 16px;
+  font-size: 14px;
+  line-height: 1.62;
+  box-shadow: 0 6px 18px rgba(43, 124, 245, 0.26);
+  word-break: break-word;
+}
+.bubble-b {
+  background: var(--glass-card-strong);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  padding: 12px 16px;
+  border-radius: 4px 16px 16px 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  box-shadow: var(--shadow-card);
+  word-break: break-word;
+}
+.bubble-b p { margin-bottom: 7px; }
+.bubble-b p:last-child { margin-bottom: 0; }
+.bubble-b ul { margin: 4px 0 7px 0; padding-left: 18px; }
+.bubble-b li { margin-bottom: 3px; }
+.bubble-b code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  background: var(--blue-soft);
+  color: #1d4ed8;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.m-time {
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-top: 4px;
+  padding: 0 44px;
+}
+
+/* Inline SQLite Process Recognition Card (Exact Reference Match!) */
+.process-card {
+  margin-top: 9px;
+  background: linear-gradient(125deg, rgba(235, 247, 255, 0.94) 0%, rgba(255, 255, 255, 0.96) 58%, rgba(226, 249, 252, 0.92) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  border-radius: 16px;
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 6px 20px rgba(47, 128, 237, 0.1);
+  max-width: 440px;
+}
+.db-cube {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+  border: 1px solid rgba(255,255,255,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+.db-check-dot {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #ffffff;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.db-check-dot.warn { background: #f59e0b; }
+.pc-rows { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.pc-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); flex-wrap: wrap; }
+.pc-label { font-weight: 600; color: #334155; white-space: nowrap; }
+.pc-pill {
+  background: rgba(219, 234, 254, 0.92);
+  color: #1d4ed8;
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 3px 11px;
+  border-radius: 8px;
+}
+.pc-pill.warn { background: var(--amber-soft); color: #b45309; }
+.pc-pill.ok { background: var(--green-soft); color: var(--green); }
+
+/* Inline Confirmation Card */
+.confirm-card {
+  margin-top: 9px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid rgba(59, 130, 246, 0.35);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(47, 128, 237, 0.14);
+  max-width: 470px;
+}
+.cf-head {
+  background: linear-gradient(90deg, rgba(239, 246, 255, 0.95) 0%, rgba(224, 242, 254, 0.9) 100%);
+  padding: 10px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1e40af;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cf-body { padding: 12px 16px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+.cf-row { display: grid; grid-template-columns: 68px 1fr; gap: 8px; margin-bottom: 5px; }
+.cf-row:last-child { margin-bottom: 0; }
+.cf-foot {
+  padding: 10px 16px;
+  border-top: 1px solid var(--soft-line);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.btn-blue {
+  background: var(--blue-grad);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 7px 17px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 124, 245, 0.28);
+}
+.btn-blue:hover { filter: brightness(1.06); }
+.btn-soft {
+  background: rgba(241, 245, 249, 0.9);
+  color: var(--ink-2);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  padding: 7px 15px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-soft:hover { background: #ffffff; color: var(--ink); }
+
+/* Typing */
+.typing-card {
+  background: var(--glass-card-strong);
+  border: 1px solid #fff;
+  border-radius: 4px 16px 16px 16px;
+  padding: 11px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-2);
+  box-shadow: var(--shadow-card);
+}
+.typing-dots { display: inline-flex; gap: 4px; }
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: dotWave 1.2s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+@keyframes dotWave {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.75); }
+  40% { opacity: 1; transform: scale(1); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bottom Floating Input Capsule */
+.center-foot {
+  padding: 10px 20px 16px 20px;
+  flex-shrink: 0;
+}
+.input-capsule {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid rgba(255, 255, 255, 1);
+  border-radius: 16px;
+  padding: 7px 8px 7px 14px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(47, 128, 237, 0.12);
+  transition: all 0.16s ease;
+}
+.input-capsule:focus-within {
+  border-color: rgba(79, 164, 255, 0.75);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12), 0 8px 24px rgba(47, 128, 237, 0.14);
+}
+.cap-tool-btn {
+  width: 32px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: var(--ink-3);
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.cap-tool-btn:hover { background: var(--blue-soft); color: var(--blue); }
+.msg-ta {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow-y: hidden;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  max-height: 96px;
+  padding: 6px 2px;
+  color: var(--ink);
+}
+.msg-ta::placeholder { color: var(--ink-3); }
+.send-btn {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: none;
+  background: var(--blue-grad);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 5px 14px rgba(43, 124, 245, 0.32);
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+.send-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+.send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ===== Right Column: 5 Stacked Frosted Status Cards ===== */
+.right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.right-stack::-webkit-scrollbar { width: 4px; }
+.right-stack::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.55); border-radius: 99px; }
+
+.r-card {
+  background: var(--glass-panel);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 17px;
+  padding: 11px 14px;
+  box-shadow: var(--shadow-panel);
+  flex-shrink: 0;
+}
+.r-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+.r-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #172554;
+}
+.r-title svg { color: var(--blue); }
+
+.svc-status-pill {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--blue-grad);
+  box-shadow: 0 3px 10px rgba(47, 128, 237, 0.28);
+}
+.svc-status-pill.green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+.svc-status-pill.amber { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.svc-status-pill.purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+
+.svc-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.intent-box {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-radius: 11px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e3a5f;
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.info-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(47, 128, 237, 0.06);
+}
+.info-tag.ok { background: rgba(220, 252, 231, 0.88); color: #15803d; border-color: rgba(134, 239, 172, 0.6); }
+.info-tag.warn { background: rgba(254, 243, 199, 0.9); color: #b45309; border-color: rgba(252, 211, 77, 0.6); }
+
+/* 4-Step Vertical Progress Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(180deg, #4ade80 0%, #60a5fa 65%, rgba(148,163,184,0.3) 100%);
+}
+.tl-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  position: relative;
+  z-index: 1;
+}
+.tl-node {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+}
+.tl-node.done {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: #ffffff;
+}
+.tl-node.active {
+  background: #ffffff;
+  border: 3px solid #2f80ed;
+  box-shadow: 0 0 0 4px rgba(47, 128, 237, 0.18);
+}
+.tl-node.active::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2f80ed;
+}
+.tl-body { flex: 1; min-width: 0; }
+.tl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.tl-name { font-size: 13px; font-weight: 700; color: #1e293b; }
+.tl-time { font-size: 11px; color: var(--ink-3); }
+.tl-desc { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.45; }
+
+.handoff-text {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 11px;
+  padding: 10px 12px;
+}
+
+/* ===== Modals (Settings & Privacy-Masked SQLite Inspector) ===== */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 37, 84, 0.28);
+  backdrop-filter: blur(5px);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-mask.open { opacity: 1; pointer-events: auto; }
+.modal-card {
+  width: 480px;
+  max-width: 92vw;
+  max-height: 86vh;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(23, 37, 84, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.m-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--soft-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #172554;
+}
+.m-close { background: none; border: none; font-size: 22px; color: var(--ink-3); cursor: pointer; }
+.m-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+.m-foot {
+  padding: 13px 20px;
+  border-top: 1px solid var(--soft-line);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fld { margin-bottom: 13px; }
+.fld label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 5px; }
+.fld select, .fld input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 13px;
+  outline: none;
+}
+.fld select:focus, .fld input:focus { border-color: var(--blue); }
+.chk-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #f4f9ff;
+  border-radius: 11px;
+  margin-bottom: 11px;
+  font-size: 13px;
+}
+.chk-row small { display: block; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+
+.db-row {
+  padding: 9px 12px;
+  border-bottom: 1px solid #eef2f6;
+  font-size: 12.5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.db-row:last-child { border-bottom: none; }
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(23, 37, 84, 0.92);
+  color: #ffffff;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  box-shadow: 0 10px 26px rgba(23, 37, 84, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 200;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- ===== Left Frosted Glass Panel ===== -->
+  <aside class="glass-col">
+    <div class="left-top">
+      <div class="brand-row">
+        <div class="brand-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V12"/><path d="M9 18V8"/><path d="M14 18V11"/><path d="M19 18V6"/><path d="M3 9l6-4 5 3 7-5" stroke-opacity="0.85"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">FinServe AI</div>
+          <div class="brand-sub">AI 金融智能客服平台</div>
+        </div>
+      </div>
+
+      <div class="ai-online-pill"><span class="dot-green"></span>AI 在线</div>
+
+      <button id="newChatBtn" class="new-chat-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        新建会话
+      </button>
+    </div>
+
+    <div class="left-scroll">
+      <div class="sec-row">
+        <span class="sec-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2f80ed" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          历史会话
+        </span>
+        <span id="openDbBtn2" class="sec-more">模拟库 ›</span>
+      </div>
+      <div id="histList" class="hist-list"></div>
+
+      <div class="sec-row">
+        <span class="sec-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2f80ed" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          服务能力
+        </span>
+      </div>
+      <div class="cap-list">
+        <button class="cap-btn" data-p="请问黑金会员自动续费怎么取消？取消后当月权益还有吗？">
+          <span class="cap-left"><span class="cap-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>业务咨询</span>
+          <span class="cap-arrow">›</span>
+        </button>
+        <button class="cap-btn" data-p="帮我查一下最近的交易记录，看看会员费是不是扣了两次？">
+          <span class="cap-left"><span class="cap-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>交易查询</span>
+          <span class="cap-arrow">›</span>
+        </button>
+        <button class="cap-btn" data-p="我找不到申请编号，帮我查一下我的工单现在是谁在处理？">
+          <span class="cap-left"><span class="cap-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>工单处理</span>
+          <span class="cap-arrow">›</span>
+        </button>
+        <button class="cap-btn" data-p="这件事比较复杂，请帮我转人工客服跟进处理。">
+          <span class="cap-left"><span class="cap-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>人工交接</span>
+          <span class="cap-arrow">›</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== Center Frosted Glass Chat Workspace ===== -->
+  <main class="glass-col">
+    <header class="center-head">
+      <div class="ch-left">
+        <div id="headRobotMount"></div>
+        <div>
+          <div class="ch-title-row">
+            <span class="ch-title">FinServe 智能客服</span>
+            <span class="conn-badge"><span class="dot-green"></span>模拟环境已连接</span>
+          </div>
+          <div class="ch-sub">专业、高效、贴心的 AI 金融客服</div>
+        </div>
+      </div>
+
+      <div class="ch-icons">
+        <button id="openDbBtn" class="top-ico-btn" title="查看 SQLite 模拟业务状态（含隐私脱敏）">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </button>
+        <button id="openInfoBtn" class="top-ico-btn" title="业务知识库与安全规则说明">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </button>
+        <button id="openSettingsBtn" class="top-ico-btn" title="切换模拟客户、大模型引擎与重置数据库">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="chatBody" class="chat-body"></div>
+
+    <div class="center-foot">
+      <div class="input-capsule">
+        <button id="quickDemoBtn" class="cap-tool-btn" title="填入典型重复扣款问句">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </button>
+        <textarea id="msgInput" class="msg-ta" rows="1" placeholder="请输入您的问题..."></textarea>
+        <button id="sparkleBtn" class="cap-tool-btn" title="一键测试 39 元重复扣款退款流程">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2f80ed" stroke-width="2"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>
+        </button>
+        <button id="sendBtn" class="send-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          发送
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Right 5 Stacked Frosted Status Cards ===== -->
+  <aside id="rightStack" class="right-stack"></aside>
+</div>
+
+<!-- ===== Settings Modal ===== -->
+<div id="settingsModal" class="modal-mask">
+  <div class="modal-card">
+    <div class="m-head">
+      <span>FinServe 系统与模拟环境设置</span>
+      <button class="m-close" data-close="settingsModal">&times;</button>
+    </div>
+    <div class="m-body">
+      <div class="fld">
+        <label>当前演示客户账号（SQLite 模拟用户）</label>
+        <select id="userSelect"></select>
+      </div>
+      <div class="fld">
+        <label>大模型后端配置</label>
+        <select id="providerSelect"></select>
+        <div id="backendNote" style="font-size:11.5px;color:var(--ink-3);margin-top:4px;"></div>
+      </div>
+      <div class="chk-row">
+        <div>
+          <strong>开启 Self-Reflection 回复质检</strong>
+          <small>CSConv 实验最高分策略（4.880 / 4.417）</small>
+        </div>
+        <input type="checkbox" id="reflToggle" />
+      </div>
+      <div class="fld">
+        <label id="apiKeyLabel">临时 API Key（留空自动读 .env）</label>
+        <input id="apiKeyInput" type="password" placeholder="仅存于会话内存，不写入磁盘" />
+      </div>
+      <div class="fld">
+        <label>Base URL</label>
+        <input id="baseUrlInput" type="text" />
+      </div>
+      <div class="fld">
+        <label>模型名称 / 本地权重路径</label>
+        <input id="modelInput" type="text" />
+      </div>
+    </div>
+    <div class="m-foot">
+      <button id="resetDbBtn" class="btn-soft">重置模拟数据库</button>
+      <button id="saveSettingsBtn" class="btn-blue">保存并应用</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Privacy-Safe SQLite Inspector Modal ===== -->
+<div id="dbModal" class="modal-mask">
+  <div class="modal-card" style="width:560px;">
+    <div class="m-head">
+      <span>SQLite 模拟业务状态（隐私保护默认开启）</span>
+      <button class="m-close" data-close="dbModal">&times;</button>
+    </div>
+    <div id="dbModalBody" class="m-body"></div>
+    <div class="m-foot">
+      <button id="togglePrivacyBtn" class="btn-soft">显示明文金额</button>
+      <button class="btn-blue" data-close="dbModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Knowledge Base / System Info Modal ===== -->
+<div id="infoModal" class="modal-mask">
+  <div class="modal-card" style="width:540px;">
+    <div class="m-head">
+      <span>FinServe 金融业务规则知识库</span>
+      <button class="m-close" data-close="infoModal">&times;</button>
+    </div>
+    <div id="infoModalBody" class="m-body"></div>
+    <div class="m-foot">
+      <span></span>
+      <button class="btn-blue" data-close="infoModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let DATA = null;
+let IS_BUSY = false;
+let PRIVACY_MASKED = true;
+let ACTIVE_HIST_IDX = 0;
+
+const $ = (id) => document.getElementById(id);
+
+const HIST_PRESETS = [
+  { title: "会员费重复扣款", time: "刚刚", prompt: "这笔会员费为什么扣了两次？我昨天已经解释过一遍了。" },
+  { title: "退款进度查询", time: "今天", prompt: "帮我把那笔重复扣的39元会员费退一下。" },
+  { title: "工单处理进度", time: "昨天", prompt: "我找不到申请编号，帮我查一下三天前的申请现在是谁在处理？" },
+  { title: "取消申请咨询", time: "12-07", prompt: "我只是问一下，黑金会员自动续费能不能取消？取消后当月权益还有吗？" },
+];
+
+/* Glossy 3D-shaded cute white & sky-blue AI Robot Mascot SVG (matching reference style!) */
+function robotSvg(size = 44) {
+  const uid = "r" + Math.random().toString(36).slice(2, 7);
+  return `
+  <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="${uid}_head" cx="35%" cy="28%" r="70%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="68%" stop-color="#eaf4ff"/>
+        <stop offset="100%" stop-color="#c3defd"/>
+      </radialGradient>
+      <linearGradient id="${uid}_visor" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1e3a8a"/>
+        <stop offset="100%" stop-color="#0f2557"/>
+      </linearGradient>
+      <linearGradient id="${uid}_blue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#5db4ff"/>
+        <stop offset="100%" stop-color="#2563eb"/>
+      </linearGradient>
+    </defs>
+    <!-- Antenna -->
+    <line x1="32" y1="9" x2="32" y2="16" stroke="#60a5fa" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="32" cy="7.5" r="3.6" fill="url(#${uid}_blue)"/>
+    <!-- Side ears -->
+    <rect x="6" y="27" width="6" height="12" rx="3" fill="url(#${uid}_blue)"/>
+    <rect x="52" y="27" width="6" height="12" rx="3" fill="url(#${uid}_blue)"/>
+    <!-- Glossy white helmet -->
+    <rect x="11" y="15" width="42" height="33" rx="16" fill="url(#${uid}_head)" stroke="#ffffff" stroke-width="1.5"/>
+    <!-- Dark glowing visor -->
+    <rect x="17" y="22" width="30" height="18" rx="9" fill="url(#${uid}_visor)"/>
+    <!-- Cute happy glowing cyan eyes ^ ^ -->
+    <path d="M23 31.5C24.2 29.2 27 29.2 28.2 31.5" stroke="#67e8f9" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M35.8 31.5C37 29.2 39.8 29.2 41 31.5" stroke="#67e8f9" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Smile -->
+    <path d="M29.2 35.2C30.8 36.7 33.2 36.7 34.8 35.2" stroke="#93c5fd" stroke-width="1.9" stroke-linecap="round"/>
+    <!-- Specular shine -->
+    <ellipse cx="24" cy="19.5" rx="6" ry="2.1" fill="#ffffff" fill-opacity="0.75"/>
+    <!-- Little shoulders -->
+    <path d="M20 51C20 46.5 25.4 45 32 45C38.6 45 44 46.5 44 51C44 54.5 39 57 32 57C25 57 20 54.5 20 51Z" fill="url(#${uid}_head)" stroke="#dbeafe" stroke-width="1.2"/>
+    <circle cx="32" cy="51.5" r="3" fill="url(#${uid}_blue)"/>
+  </svg>`;
+}
+
+const SVG_DB_CYLINDER = `
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="dbCyl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" fill="#93c5fd"/>
+  <path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13" fill="url(#dbCyl)" fill-opacity="0.88"/>
+  <path d="M4.5 10c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8" stroke="#dbeafe" stroke-width="1.3"/>
+  <path d="M4.5 14.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8" stroke="#dbeafe" stroke-width="1.3"/>
+</svg>`;
+
+function esc(s) {
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+function mdToHtml(text) {
+  let s = esc(text || "");
+  s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+  s = s.replace(/\*\*([^\n*]+?)\*\*/g, "<strong>$1</strong>");
+  const lines = s.split(/\r?\n/);
+  const out = [];
+  let inUl = false;
+  let para = [];
+  const flush = () => { if (para.length) { out.push("<p>" + para.join("<br/>") + "</p>"); para = []; } };
+  const closeUl = () => { if (inUl) { out.push("</ul>"); inUl = false; } };
+  for (const raw of lines) {
+    const l = raw.trim();
+    if (!l) { flush(); closeUl(); continue; }
+    if (l.startsWith("- ") || l.startsWith("• ")) {
+      flush();
+      if (!inUl) { out.push("<ul>"); inUl = true; }
+      out.push("<li>" + l.slice(2).trim() + "</li>");
+    } else {
+      closeUl();
+      para.push(l);
+    }
+  }
+  flush(); closeUl();
+  return out.join("") || "<p></p>";
+}
+
+function renderLeftHistory() {
+  $("histList").innerHTML = HIST_PRESETS.map((h, i) => `
+    <div class="hist-item ${i === ACTIVE_HIST_IDX ? "active" : ""}" data-idx="${i}">
+      <span class="hist-left">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="hist-label">${esc(h.title)}</span>
+      </span>
+      <span class="hist-time">${esc(h.time)}</span>
+    </div>
+  `).join("");
+
+  $("histList").querySelectorAll(".hist-item").forEach((el) => {
+    el.onclick = () => {
+      ACTIVE_HIST_IDX = Number(el.dataset.idx);
+      renderLeftHistory();
+      sendMessage(HIST_PRESETS[ACTIVE_HIST_IDX].prompt);
+    };
+  });
+}
+
+function renderRightTracker() {
+  const tr = DATA.tracker;
+  const toneCls = tr.status_tone === "blue" ? "" : tr.status_tone;
+
+  const tagsHtml = (tr.collected_tags || []).map((t) => {
+    const ico = t.kind === "ok"
+      ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8.5 12.5 11 15 16 9.5"/></svg>`
+      : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+    return `<span class="info-tag ${esc(t.kind)}">${ico}<span>${esc(t.label)}</span></span>`;
+  }).join("");
+
+  const stepsHtml = (tr.progress_steps || []).map((s) => {
+    const nodeInner = s.state === "done"
+      ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`
+      : "";
+    return `
+      <div class="tl-step">
+        <div class="tl-node ${esc(s.state)}">${nodeInner}</div>
+        <div class="tl-body">
+          <div class="tl-top">
+            <span class="tl-name">${esc(s.title)}</span>
+            <span class="tl-time">${esc(s.time || (s.state === "active" ? "•••" : ""))}</span>
+          </div>
+          <div class="tl-desc">${esc(s.desc)}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  $("rightStack").innerHTML = `
+    <div class="r-card">
+      <div class="r-head">
+        <span class="r-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          本轮服务
+        </span>
+        <span class="svc-status-pill ${esc(toneCls)}">${esc(tr.status_label)}</span>
+      </div>
+      <div class="svc-meta">
+        <span>会话ID: ${esc(tr.session_id)}</span>
+        <span>开始: ${esc(tr.started_at)}</span>
+      </div>
+    </div>
+
+    <div class="r-card">
+      <div class="r-head" style="margin-bottom:8px;">
+        <span class="r-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          当前意图
+        </span>
+      </div>
+      <div class="intent-box">${esc(tr.current_intent)}</div>
+    </div>
+
+    <div class="r-card">
+      <div class="r-head" style="margin-bottom:9px;">
+        <span class="r-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg>
+          已收集信息
+        </span>
+      </div>
+      <div class="tag-cloud">${tagsHtml}</div>
+    </div>
+
+    <div class="r-card">
+      <div class="r-head" style="margin-bottom:10px;">
+        <span class="r-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          处理进度
+        </span>
+      </div>
+      <div class="timeline">${stepsHtml}</div>
+    </div>
+
+    <div class="r-card">
+      <div class="r-head" style="margin-bottom:8px;">
+        <span class="r-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          人工交接摘要
+        </span>
+      </div>
+      <div class="handoff-text">${esc(tr.handoff_summary)}</div>
+    </div>
+  `;
+}
+
+function renderChat() {
+  const body = $("chatBody");
+  const msgs = DATA.messages || [];
+
+  const welcomeHtml = `
+    <div class="welcome-banner">
+      <div class="wb-mascot">
+        <div class="wb-halo"></div>
+        ${robotSvg(72)}
+      </div>
+      <div class="wb-content">
+        <div class="wb-title">您好！我是 FinServe AI 智能客服</div>
+        <div class="wb-desc">我可以为您提供会员服务、交易查询、退款申请、工单跟进与账户风控等金融业务咨询与处理。</div>
+        <div class="wb-pills">
+          <button class="wb-pill" data-p="帮我查一下我的账户状态和会员自动续费情况。">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            账户与会员
+          </button>
+          <button class="wb-pill" data-p="这笔会员费为什么扣了两次？我昨天已经解释过一遍了。">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            交易与退款
+          </button>
+          <button class="wb-pill" data-p="我找不到申请编号，帮我查一下三天前的工单现在是谁在处理？">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            工单与申请
+          </button>
+          <button class="wb-pill" data-p="请帮我转人工客服处理。">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            人工服务
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const msgHtml = msgs.map((m) => {
+    const t = m.time || "";
+    if (m.role === "user") {
+      return `
+        <div class="m-row user">
+          <div class="m-line">
+            <div class="user-ava-circle">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="bubble-u">${esc(m.content)}</div>
+          </div>
+          ${t ? `<div class="m-time">${esc(t)}</div>` : ""}
+        </div>
+      `;
+    }
+
+    let procHtml = "";
+    if (m.process_card) {
+      const pc = m.process_card;
+      const stepCls = pc.is_blocked ? "warn" : (pc.is_committed ? "ok" : "");
+      procHtml = `
+        <div class="process-card">
+          <div class="db-cube">
+            ${SVG_DB_CYLINDER}
+            <span class="db-check-dot ${pc.is_blocked ? "warn" : ""}">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+          </div>
+          <div class="pc-rows">
+            <div class="pc-row">
+              <span class="pc-label">◎ 当前识别：</span>
+              <span class="pc-pill">${esc(pc.intent_label)}</span>
+            </div>
+            <div class="pc-row">
+              <span class="pc-label">→ 下一步：</span>
+              <span class="pc-pill ${stepCls}">${esc(pc.next_step)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="m-row bot">
+        <div class="m-line">
+          <div class="bot-ava-mini">${robotSvg(34)}</div>
+          <div style="flex:1;min-width:0;">
+            <div class="bubble-b">${mdToHtml(m.content)}</div>
+            ${procHtml}
+          </div>
+        </div>
+        ${t ? `<div class="m-time">${esc(t)}</div>` : ""}
+      </div>
+    `;
+  });
+
+  // Pending confirmation card inline
+  const pa = DATA.pending_action;
+  if (pa && !IS_BUSY) {
+    msgHtml.push(`
+      <div class="m-row bot">
+        <div class="m-line">
+          <div class="bot-ava-mini">${robotSvg(34)}</div>
+          <div class="confirm-card">
+            <div class="cf-head">
+              <span>请确认以下业务办理信息</span>
+              <span style="font-size:11.5px;font-weight:500;">待本人确认 · 未落库</span>
+            </div>
+            <div class="cf-body">
+              <div class="cf-row"><span style="color:var(--ink-3);">办理事项</span><strong>${esc(pa.title)}</strong></div>
+              <div class="cf-row"><span style="color:var(--ink-3);">核验详情</span><span>${esc(pa.summary)}</span></div>
+              <div class="cf-row"><span style="color:var(--ink-3);">生效说明</span><span>${esc(pa.impact_notice)}</span></div>
+            </div>
+            <div class="cf-foot">
+              <button id="cancelActBtn" class="btn-soft">暂不办理</button>
+              <button id="confirmActBtn" class="btn-blue">确认办理</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `);
+  }
+
+  if (IS_BUSY) {
+    msgHtml.push(`
+      <div class="m-row bot">
+        <div class="m-line">
+          <div class="bot-ava-mini">${robotSvg(34)}</div>
+          <div class="typing-card">
+            <span class="typing-dots"><span></span><span></span><span></span></span>
+            <span>正在识别业务意图并查询模拟环境...</span>
+          </div>
+        </div>
+      </div>
+    `);
+  }
+
+  body.innerHTML = welcomeHtml + `<div class="msg-list">${msgHtml.join("")}</div>`;
+  body.querySelectorAll(".wb-pill").forEach((b) => {
+    b.onclick = () => sendMessage(b.dataset.p);
+  });
+  if ($("confirmActBtn")) $("confirmActBtn").onclick = () => submitConfirm(true);
+  if ($("cancelActBtn")) $("cancelActBtn").onclick = () => submitConfirm(false);
+
+  body.scrollTop = body.scrollHeight;
+}
+
+function renderDbModal() {
+  const snap = DATA.snapshot;
+  const acc = snap.account;
+  const fmt = (v, sign = "") => PRIVACY_MASKED ? `${sign}¥ ****` : `${sign}¥${Number(v).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  $("togglePrivacyBtn").textContent = PRIVACY_MASKED ? "显示明文金额" : "隐藏敏感金额";
+
+  const txRows = (snap.transactions || []).map((t) => `
+    <div class="db-row">
+      <div><strong>${esc(t.merchant)}</strong><div style="color:var(--ink-3);font-size:11px;">${esc(t.tx_id)} · ${esc(t.tx_time)}</div></div>
+      <div style="text-align:right;"><strong>${fmt(t.amount, t.direction === "debit" ? "-" : "+")}</strong><div style="font-size:11px;color:${t.status === "duplicate_charge" ? "#e11d48" : "#16a34a"};">${esc(t.status_label)}</div></div>
+    </div>
+  `).join("");
+
+  const tkRows = (snap.tickets || []).map((tk) => `
+    <div class="db-row">
+      <div><strong>${esc(tk.ticket_id)} · ${esc(tk.title)}</strong><div style="color:var(--ink-3);font-size:11px;">处理人：${esc(tk.assignee)}</div></div>
+      <div style="font-size:12px;color:#2f80ed;font-weight:600;">${esc(tk.status_label)}</div>
+    </div>
+  `).join("") || `<div class="db-row" style="color:var(--ink-3);">暂无工单记录</div>`;
+
+  $("dbModalBody").innerHTML = `
+    <div style="background:#f0f7ff;border-radius:12px;padding:12px 14px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <strong>${esc(acc.name)}（${esc(acc.user_id)} · ${esc(acc.membership_tier)}）</strong>
+        <span style="color:${acc.status === "active" ? "#16a34a" : "#e11d48"};font-weight:600;">${esc(acc.status_label)}</span>
+      </div>
+      <div style="font-size:13px;color:var(--ink-2);">可用余额：<strong>${PRIVACY_MASKED ? "¥ ****.**" : fmt(acc.balance)}</strong> ｜ 自动续费：<strong>${acc.auto_renew ? "已开启" : "未开启"}</strong></div>
+    </div>
+    <div style="font-size:12.5px;font-weight:700;color:#172554;margin-bottom:6px;">近期交易流水（SQLite）</div>
+    <div style="border:1px solid #e2e8f0;border-radius:11px;margin-bottom:14px;">${txRows}</div>
+    <div style="font-size:12.5px;font-weight:700;color:#172554;margin-bottom:6px;">服务工单（SQLite）</div>
+    <div style="border:1px solid #e2e8f0;border-radius:11px;">${tkRows}</div>
+  `;
+}
+
+function renderAll() {
+  renderLeftHistory();
+  renderRightTracker();
+  renderChat();
+}
+
+async function bootstrap() {
+  $("headRobotMount").innerHTML = robotSvg(44);
+  const res = await fetch("/api/bootstrap");
+  DATA = await res.json();
+  renderAll();
+}
+
+async function sendMessage(text) {
+  const clean = (text || "").trim();
+  if (!clean || IS_BUSY) return;
+  IS_BUSY = true;
+  $("sendBtn").disabled = true;
+  $("msgInput").value = "";
+  $("msgInput").style.height = "auto";
+  const nowHM = new Date().toTimeString().slice(0, 5);
+  DATA.messages.push({ role: "user", content: clean, time: nowHM });
+  renderChat();
+
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: clean }),
+    });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.detail || "请求失败");
+    DATA.messages.push(out.assistant_message);
+    DATA.pending_action = out.pending_action;
+    DATA.snapshot = out.snapshot;
+    DATA.known_facts = out.known_facts;
+    DATA.turn_count = out.turn_count;
+    DATA.tracker = out.tracker;
+  } catch (err) {
+    DATA.messages.push({ role: "assistant", content: "网络波动，请稍后重试：" + err.message, time: nowHM });
+  } finally {
+    IS_BUSY = false;
+    $("sendBtn").disabled = false;
+    renderAll();
+  }
+}
+
+async function submitConfirm(confirmed) {
+  if (IS_BUSY) return;
+  IS_BUSY = true;
+  $("sendBtn").disabled = true;
+  const nowHM = new Date().toTimeString().slice(0, 5);
+  DATA.messages.push({ role: "user", content: confirmed ? "确认办理" : "暂不办理", time: nowHM });
+  renderChat();
+
+  try {
+    const res = await fetch("/api/confirm", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ confirmed }),
+    });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.detail || "操作失败");
+    DATA.messages.push(out.assistant_message);
+    DATA.pending_action = out.pending_action;
+    DATA.snapshot = out.snapshot;
+    DATA.known_facts = out.known_facts;
+    DATA.turn_count = out.turn_count;
+    DATA.tracker = out.tracker;
+    toast(confirmed ? "已确认办理，模拟数据库状态已实时更新" : "已取消本次办理");
+  } catch (err) {
+    toast("操作失败：" + err.message);
+  } finally {
+    IS_BUSY = false;
+    $("sendBtn").disabled = false;
+    renderAll();
+  }
+}
+
+// Modal helpers
+function openModal(id) { $(id).classList.add("open"); }
+function closeModal(id) { $(id).classList.remove("open"); }
+document.querySelectorAll("[data-close]").forEach((b) => {
+  b.onclick = () => closeModal(b.dataset.close);
+});
+document.querySelectorAll(".modal-mask").forEach((m) => {
+  m.onclick = (e) => { if (e.target === m) m.classList.remove("open"); };
+});
+
+$("openSettingsBtn").onclick = () => {
+  $("userSelect").innerHTML = DATA.users.map((u) =>
+    `<option value="${esc(u.user_id)}" ${u.user_id === DATA.active_user_id ? "selected" : ""}>${esc(u.user_id)} · ${esc(u.name)}（${esc(u.status_label)}）</option>`
+  ).join("");
+  $("providerSelect").innerHTML = DATA.providers.map((p) =>
+    `<option value="${esc(p.key)}" ${p.key === DATA.provider_key ? "selected" : ""}>${esc(p.label)}</option>`
+  ).join("");
+  $("backendNote").textContent = DATA.backend_status.note || "";
+  $("reflToggle").checked = Boolean(DATA.enable_reflection);
+  $("apiKeyLabel").textContent = `临时 API Key（留空自动读 ${DATA.api_key_env || ".env"}）`;
+  $("apiKeyInput").value = "";
+  $("baseUrlInput").value = DATA.resolved_base_url || "";
+  $("modelInput").value = DATA.resolved_model || "";
+  openModal("settingsModal");
+};
+
+$("saveSettingsBtn").onclick = async () => {
+  const payload = {
+    user_id: $("userSelect").value,
+    provider_key: $("providerSelect").value,
+    enable_reflection: $("reflToggle").checked,
+    base_url_override: $("baseUrlInput").value,
+    model_override: $("modelInput").value,
+  };
+  if ($("apiKeyInput").value.trim()) payload.api_key_override = $("apiKeyInput").value.trim();
+  const res = await fetch("/api/config", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  DATA = await res.json();
+  closeModal("settingsModal");
+  renderAll();
+  toast("设置已生效");
+};
+
+$("resetDbBtn").onclick = async () => {
+  const res = await fetch("/api/reset-db", { method: "POST" });
+  DATA = await res.json();
+  closeModal("settingsModal");
+  renderAll();
+  toast("模拟数据库已重置至初始状态");
+};
+
+const openDb = () => { renderDbModal(); openModal("dbModal"); };
+$("openDbBtn").onclick = openDb;
+$("openDbBtn2").onclick = openDb;
+$("togglePrivacyBtn").onclick = () => { PRIVACY_MASKED = !PRIVACY_MASKED; renderDbModal(); };
+
+$("openInfoBtn").onclick = () => {
+  $("infoModalBody").innerHTML = (DATA.kb_articles || []).map((a) => `
+    <div style="margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #eef2f6;">
+      <div style="font-weight:700;font-size:13.5px;color:#172554;margin-bottom:4px;">${esc(a.kb_id)} · ${esc(a.title)}</div>
+      <div style="font-size:12.5px;color:var(--ink-2);line-height:1.6;white-space:pre-line;">${esc(a.content)}</div>
+    </div>
+  `).join("");
+  openModal("infoModal");
+};
+
+$("newChatBtn").onclick = async () => {
+  if (IS_BUSY) return;
+  const res = await fetch("/api/reset-chat", { method: "POST" });
+  DATA = await res.json();
+  renderAll();
+  toast("已新建空白会话");
+};
+
+document.querySelectorAll(".cap-btn").forEach((b) => {
+  b.onclick = () => sendMessage(b.dataset.p);
+});
+
+$("quickDemoBtn").onclick = () => {
+  $("msgInput").value = "这笔会员费为什么扣了两次？顺便帮我查一下三天前的申请现在是谁在处理，我找不到申请编号。";
+  $("msgInput").focus();
+};
+$("sparkleBtn").onclick = () => sendMessage("帮我把那笔重复扣的39元会员费退一下。");
+
+$("sendBtn").onclick = () => sendMessage($("msgInput").value);
+$("msgInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage($("msgInput").value);
+  }
+});
+$("msgInput").addEventListener("input", function () {
+  this.style.height = "auto";
+  this.style.height = Math.min(this.scrollHeight, 96) + "px";
+});
+
+bootstrap();
+</script>
+</body>
+</html>

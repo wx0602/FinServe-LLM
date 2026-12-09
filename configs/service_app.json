@@ -1,0 +1,69 @@
+{
+  "app_name": "FinServe 智能客服系统",
+  "default_provider": "siliconflow_qwen25",
+  "default_enable_reflection": true,
+  "default_user_id": "U1001",
+  "db_path": "service_data/finserve_mock.db",
+  "reference_date": "2026-12-08",
+  "business_rules": {
+    "max_auto_refund_cny": 500.0,
+    "auto_settle_duplicate_max_cny": 100.0,
+    "refund_window_days": 30,
+    "max_failed_attempts_before_handoff": 2
+  },
+  "providers": {
+    "dashscope_qwen25": {
+      "label": "阿里云百炼 API (Qwen2.5-7B-Instruct · 推荐默认)",
+      "mode": "openai_compatible",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "model": "qwen2.5-7b-instruct",
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "temperature": 0.1,
+      "max_tokens": 768
+    },
+    "siliconflow_qwen25": {
+      "label": "硅基流动 API (Qwen2.5-7B-Instruct)",
+      "mode": "openai_compatible",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "api_key_env": "SILICONFLOW_API_KEY",
+      "temperature": 0.1,
+      "max_tokens": 768
+    },
+    "deepseek_api": {
+      "label": "DeepSeek 官方 API (deepseek-chat)",
+      "mode": "openai_compatible",
+      "base_url": "https://api.deepseek.com",
+      "model": "deepseek-chat",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "temperature": 0.1,
+      "max_tokens": 768
+    },
+    "custom_openai": {
+      "label": "自定义 OpenAI 兼容 API",
+      "mode": "openai_compatible",
+      "base_url": "",
+      "base_url_env": "FINANCE_RELAY_BASE_URL",
+      "model": "qwen2.5-7b-instruct",
+      "model_env": "FINANCE_SERVICE_MODEL",
+      "api_key_env": "FINANCE_RELAY_API_KEY",
+      "temperature": 0.1,
+      "max_tokens": 768
+    },
+    "local_hf": {
+      "label": "本地模型 (Qwen2.5-7B-Instruct · 需本地权重与GPU)",
+      "mode": "local_transformers",
+      "model_path_env": "FINANCE_BASE_MODEL",
+      "default_model_path": "models/Qwen2.5-7B-Instruct",
+      "temperature": 0.0,
+      "max_tokens": 512
+    },
+    "offline_rule": {
+      "label": "离线业务演示模式 (无外部 API · 规则+SQLite+知识库)",
+      "mode": "offline_rule",
+      "model": "offline-rule-engine",
+      "temperature": 0.0,
+      "max_tokens": 512
+    }
+  }
+}
